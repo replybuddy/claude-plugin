@@ -6,8 +6,8 @@ A **workspace** is one AI agent together with its messenger channels, contacts, 
 
 | Part | What it is | Tools |
 |---|---|---|
-| Profile | `identity` (who the agent is, tone, language, rules), reply mode, reply quality, media and voice settings, restrictions | `get_workspace`, `update_workspace` |
-| Behavior sections | Short instructions, each up to 4000 characters: `formatting`, `message_split`, `reply_policy`, `handoff_notify` (when to notify a human but keep replying), `handoff_escalate` (when to stop and hand the dialog to a human), `followups` (how reminders are written and after which client messages none follows; stages hold only the schedule, and only a person turns reminders off for a conversation, with `set_conversation_reminders`), `deals` (when to put a person on a stage) | `update_workspace` with `behavior: {...}`; only the sections you send change |
+| Profile | `identity` (who the agent is, tone, language, rules, including what the agent must not discuss), reply mode, reply quality, response delay (seconds the AI waits after the client's last message before its automatic reply), typing imitation (whether the client sees "typing…" while the AI prepares a reply), media and voice settings | `get_workspace`, `update_workspace` |
+| Behavior sections | Short instructions, each up to 4000 characters: `formatting`, `message_split`, `reply_policy`, `handoff_notify` (when to notify a human but keep replying), `handoff_escalate` (when to stop and hand the dialog to a human), `followups` (how reminders are written and after which client messages none follows; stages hold only the schedule), `deals` (when to put a person on a stage) | `update_workspace` with `behavior: {...}`; only the sections you send change |
 | Knowledge | Documents the agent searches while answering. Each entry has `title`, `data` and `usage_prompt` (when to use it) | `list_knowledge`, `create_knowledge`, `update_knowledge`, `toggle_knowledge`, `reorder_knowledge`, `archive_knowledge`, `restore_knowledge` |
 | QA pairs | Exact answers or instructions for frequent questions | `list_qa`, `create_qa`, `update_qa`, `archive_qa`, `restore_qa` |
 | Skills | Actions the agent can take: `capture_question` (save questions it could not answer), `web_search`, `schedule_meeting` (Calendly or Google Calendar), `custom_api` (calls your HTTP API; several per workspace) | `list_skills`, `connect_skill`, `update_skill`, `toggle_skill`, `test_custom_api_tool` |
@@ -34,4 +34,4 @@ A **workspace** is one AI agent together with its messenger channels, contacts, 
 
 ## What only the dashboard does
 
-Connecting messenger channels (Telegram, Instagram, WhatsApp, Facebook Messenger, VK, Avito, MAX, Zalo), inviting members, creating API keys and deleting the workspace are done in the ReplyBuddy dashboard at https://replybuddy.io. No MCP token can reach these operations.
+Connecting messenger channels (Telegram, Instagram, WhatsApp, Facebook Messenger, VK, Avito, MAX, Zalo), inviting members, creating API keys and deleting the workspace are done in the ReplyBuddy dashboard at https://app.replybuddy.io. No MCP token can reach these operations.
