@@ -41,9 +41,9 @@ Before handing a dialog back to the AI, glance at the snapshot's `identity` and 
 
 **Stages and reminders**
 
-- `funnel_state` on the conversation is the current stage. Wrong stage: compare the `deals` behavior section and the `when_to_enter` of the stages in the snapshot; `list_deal_events` on the deal shows who moved it and why.
-- Asks the same question again: the field may be collected under another `code`, or the stage's `stop_condition` never matches.
-- Reminders: the stage's `cadence` and `working_hours`, the conversation's `followups_disabled`, and `get_stage_reminder_status` (queued reminders and when a pending change applies).
+- `funnel_state` on the conversation is the current stage. `null` means the dialog has no open deal and the profile alone guides the agent. Wrong stage: the agent enters a stage only by its own `when_to_enter`, so compare those rules in the snapshot; `list_deal_events` on the deal shows who moved it and why.
+- Asks the same question again: the field may be collected under another `code`, or the stage's `instruction` never says when its task is done.
+- Reminders: they are sent only while the dialog's open deal stands on a stage with a `cadence` (check `working_hours`), and stop once the agent marks the stage's task done; the `followups` behavior section says how they are written and after which client messages none follows. `get_stage_reminder_status` shows queued reminders and when a pending change applies.
 
 **Handoff did not happen**
 
