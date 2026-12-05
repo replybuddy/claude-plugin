@@ -24,7 +24,7 @@ Resolve `assigned_user_id` with `list_members` to name the person who holds the 
 **The agent did not reply**
 
 - conversation `status: "manual"` — an operator took the dialog; the AI is silent until `assign_conversation_ai`, or until the workspace's return to the agent (`auto_resume_enabled`, `auto_resume_after_minutes` in `get_workspace`) brings back a dialog a person took;
-- the client has a tag whose instruction says not to reply (a new workspace starts with such a Spam tag): `list_contact_tags`, and the tag's instruction in `list_tags`;
+- the agent judged the message as one not to answer: spam, or an off-topic message after several in a row, per the profile's `reply_policy` (`get_workspace`); the `reasoning` of the silent turn says so, and a Spam tag on the contact (`list_contact_tags`) is only a label. Each message is judged anew: after a pause of a day or more the client is evaluated afresh;
 - conversation `dialog_reply_mode` `manual` or `copilot`, or the workspace's `dialog_reply_mode` / `auto_reply_enabled` (`get_workspace`);
 - `delivery_blocked`, `account_disabled` on the conversation, or the channel in `list_accounts` is not `active`;
 - the reply failed to send: an `out` message with `status: "failed"` (or stuck in `sending`). `resend_message` sends it again (it reaches the client: ask first);
