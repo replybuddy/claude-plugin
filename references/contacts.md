@@ -6,9 +6,11 @@ A **contact** is one client: from a messenger chat, or added by hand with `creat
 
 Tags belong to the contact. A conversation shows its contact's tags, so `add_conversation_tag` and `add_contact_tag` change the same set, as do their `remove_` and `replace_` counterparts.
 
+A tag's instruction tells the AI when to put the tag. How to answer such a client belongs in the profile, for example `reply_policy` for messages left unanswered, or in a QA instruction. A new workspace starts with one tag in the owner's language, Spam. It is an ordinary tag: the owner may rename, rewrite or delete it, and nothing recreates it.
+
 | Task | Tools |
 |---|---|
-| The workspace's tags | `list_tags`, `create_tag`, `update_tag` (name, color), `delete_tag` (removes it from every contact and conversation) |
+| The workspace's tags | `list_tags`, `create_tag`, `update_tag` (name, color, instruction), `delete_tag` (removes it from every contact and conversation) |
 | Tags of one contact | `list_contact_tags`, `add_contact_tag` (keeps the others), `remove_contact_tag`, `replace_contact_tags` (replaces all) |
 
 ## Notes, history and deals

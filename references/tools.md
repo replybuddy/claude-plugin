@@ -34,8 +34,8 @@ The client then sends messages and broadcasts to real clients and deletes data w
 | Knowledge | `toggle_knowledge`, `reorder_knowledge`, `archive_knowledge`, `restore_knowledge` |
 | QA | `archive_qa`, `restore_qa` |
 | Skills | `delete_skill` |
-| Stage AI settings | `get_stage_catalog`, `update_stage_ai`, `get_stage_field_schema`, `get_stage_reminder_status`, `replan_stage_reminders` |
-| Conversation stage | `set_conversation_stage` |
+| Stage AI settings | `get_stage_catalog`, `update_stage_ai`, `get_stage_field_schema` (with the profile's `client_fields`), `get_stage_reminder_status`, `replan_stage_reminders` |
+| Conversation stage | `set_conversation_stage`; `list_conversations` with `funnel_stage_id`, or `without_stage=true` for dialogs without a deal |
 | Agent tests | `update_agent_test`, `run_agent_test`, `delete_agent_test` |
 | Sandbox | `get_sandbox_state`, `regenerate_sandbox_reply`, `save_sandbox_reply_as_test` |
 | Broadcasts | `list_broadcasts`, `create_broadcast`, `update_broadcast`, `count_broadcast_audience`, then `schedule_broadcast` or `send_broadcast` |

@@ -1,6 +1,6 @@
 # CRM: deals, tasks and funnel settings
 
-A **deal** is a sale on a kanban board of a deal funnel. A conversation and its primary deal stand on the same stage: the AI or `set_conversation_stage` moves both, and `move_deal` moves the conversation with its deal, in its funnel or into another one. What the AI does on a stage is the stage's AI settings, see [workspace-model.md](workspace-model.md).
+A **deal** is a sale on a kanban board of a deal funnel. A conversation has a stage only while it has an open primary deal, and it is that deal's stage: the AI or `set_conversation_stage` moves both (an open stage creates the deal when there is none), and `move_deal` moves the conversation with its deal, in its funnel or into another one. Without an open deal the conversation has no stage and the profile guides the AI. A conversation with an open deal always has a primary one: a deal created for or linked to a conversation without one becomes primary whatever the flag says, the flag decides only beside an existing primary deal, and when the primary deal closes or leaves, the most recently active other open deal takes over. What the AI does on a stage is the stage's AI settings, see [workspace-model.md](workspace-model.md).
 
 ## Deals
 
