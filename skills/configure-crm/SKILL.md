@@ -11,7 +11,7 @@ Deal funnels track sales deals on a kanban board, and a dialog stands on the sta
 
 1. `list_deal_funnels` — every funnel; `is_main` marks the main one.
 2. `get_deal_funnel_config` with the funnel `id` — its stages (`open`, then one `won` and one `lost`), `deal_fields` and `task_types` (both shared by the whole workspace), which fields the funnel shows (`fields`), `settings` (close reasons, currency, card display) and the two revisions `funnel.config_revision` and `workspace_revision`.
-3. `get_stage_catalog` when the request concerns the incoming stage («no deal») or the AI settings of stages.
+3. `get_stage_catalog` when the request concerns the AI settings of stages. A dialog without an open deal has no stage.
 
 ## 2. Pick the way to change it
 
