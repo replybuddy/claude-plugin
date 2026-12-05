@@ -23,19 +23,19 @@ A failed call is an ordinary tool result with `isError: true` and this text:
 | `message.hide_unsupported`, `message.edit_incoming`, `message.edit_unsupported`, `message.delete_unsupported`, `message.already_deleted`, `platform.unsupported` (400) | The message cannot be hidden, edited or deleted on its platform | Do not retry; only incoming Instagram comments can be hidden |
 | `message.conversation_mismatch` (400) | The message belongs to another conversation | Take the message id from `list_messages` of that conversation |
 | `deal.amount_out_of_range` (422) | The deal `amount` is outside 0 to 999999999999.99 | Ask the user for the correct amount |
-| `skill.test_request_failed` (502) | `test_custom_api_tool` got no answer from your API | Check that the URL is public, resolves and answers over TLS |
+| `skill.test_request_failed` (502) | A test request from the dashboard got no answer from your API | Check that the URL is public, resolves and answers over TLS |
 | `skill.secret_in_dashboard` (422) | A key, token or password was sent through this connection | Save the skill without it and ask the user to enter it in the dashboard under Agent → Skills |
-| `skill.already_connected` (409) | That catalog skill is already on the workspace | `list_skills`, then `update_skill` |
+| `skill.already_connected` (409) | That catalog skill is already on the workspace | `list_skills`, then `update_skill` or `update_custom_api_skill` |
 | `auth.insufficient_scope` (403) | The connection has the `read` scope only | Reconnect with write access, or use `/mcp` instead of `/mcp/readonly` |
 | `auth.mcp_route_forbidden` (403) | The operation is dashboard-only (channels, members, API keys, workspace deletion) | Do it in the dashboard at https://app.replybuddy.io |
 | `auth.access_denied` (403) | Not your workspace, your role lacks the permission, or the id in the tool's path (`id`, `msgId`, ...) does not exist; an unknown id in the arguments body is a 422 naming the field | Check the id with a list tool; check the user's role |
 | `mcp.result_too_large` (413) | A call without paging returned over 40 000 characters (a paged list instead returns the items that fit and a note with the arguments that continue it) | Narrow the filter |
-| `skill.test_rate_limited` (429) | More than 20 `test_custom_api_tool` calls a minute | Wait a minute and retry |
+| `skill.test_rate_limited` (429) | More than 20 test requests a minute from the dashboard | Wait a minute and retry |
 
 ## Limits
 
 - 200 requests per 10 seconds per client IP on the MCP host, sign-in included. Past it the HTTP request itself gets 429 with `Retry-After`, not a tool result.
 - A tool result is at most 40 000 characters. List tools take `limit`; the tool's schema gives its range (knowledge and QA 1–100; deals, contacts and tasks 1–200; most other lists up to 100). Stay inside it: some lists reject a value out of range, others fall back to their default.
-- `test_custom_api_tool`: 20 calls per minute; private and internal addresses are refused.
+- Test requests of a `custom_api` skill in the dashboard: 20 per minute; private and internal addresses are refused.
 - Access tokens live 1 hour and refresh tokens 30 days; the client refreshes them. A revoked connection may still list tools for up to 60 seconds, while data calls fail at once.
 - A workspace has at most 10 webhook endpoints.

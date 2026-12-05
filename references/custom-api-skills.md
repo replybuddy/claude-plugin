@@ -4,9 +4,10 @@ A `custom_api` skill gives the AI agent functions it may call while talking to a
 
 ## Shape
 
+Save the skill with `connect_custom_api_skill`; saving sends no request to your API.
+
 ```json
 {
-  "skill_type": "custom_api",
   "when_to_use": "When the client asks where their order is and gives an order number.",
   "is_enabled": false,
   "config": {
@@ -39,13 +40,13 @@ Rules the server checks:
 
 Secrets are entered only in the ReplyBuddy dashboard: the user opens the skill under Agent → Skills, chooses the authentication and types the key, token or password there. A request through this connection that carries a secret is refused with 422 `skill.secret_in_dashboard`, so it never passes through the chat. The same applies to the `schedule_meeting` calendar token. `fixedHeaders` and the URL are ordinary settings, returned as written: keep secrets out of them.
 
-Responses mask secrets as `******`. On `update_skill`, leave them as `******` or leave them out to keep the stored value while the URL keeps its scheme and host. A stored secret never moves to another host: after changing the host, the call fails with 422 `skill.invalid_config` until the user enters the secret again in the dashboard. Send every tool of the skill on update with its `name` unchanged (and its `id` when `list_skills` shows one): a stored secret is matched to its tool by `id`, then by `name`. Delete a skill with `delete_skill`. ReplyBuddy stores the secrets and uses them only to call the tool's URL; they never come back through the API.
+Responses mask secrets as `******`. On `update_custom_api_skill`, leave them as `******` or leave them out to keep the stored value while the URL keeps its scheme and host. A stored secret never moves to another host: after changing the host, the call fails with 422 `skill.invalid_config` until the user enters the secret again in the dashboard. Send every tool of the skill to `update_custom_api_skill` with its `name` unchanged (and its `id` when `list_skills` shows one): a stored secret is matched to its tool by `id`, then by `name`. Delete a skill with `delete_skill`. ReplyBuddy stores the secrets and uses them only to call the tool's URL; they never come back through the API.
 
 ## Testing a tool
 
-`test_custom_api_tool` sends one real request through a tool of a saved skill and returns the status, headers and body. Pass the skill `id`, the tool object as `connect_skill` or `list_skills` returned it (you may edit it before the test) and sample `arguments`. A `502 skill.test_request_failed` means your API did not answer (connection, TLS or timeout); it is not a ReplyBuddy outage. A host that does not resolve, or a private or internal address, is refused with 422 `skill.invalid_config` before any request goes out. Stored secrets are used on the server while the URL keeps the stored scheme and host. Private and internal addresses are refused; the limit is 20 calls per minute.
+Check a saved skill in the sandbox: `sandbox_send_message` with a client message that should make the agent call the tool, then `sandbox_list_messages`; the reply's `ai_turn` shows the call, its arguments and what your API answered. The user can also send one real request without a dialog from the skill's settings in the dashboard (Agent → Skills). A `502 skill.test_request_failed` there means your API did not answer (connection, TLS or timeout); it is not a ReplyBuddy outage. A host that does not resolve, or a private or internal address, is refused before any request goes out; the limit is 20 test requests per minute.
 
-This is a real request to your API: test against a read-only endpoint or a staging backend when the call changes data.
+Both are real requests to your API: test against a read-only endpoint or a staging backend when the call changes data.
 
 ## Writing good tools
 
