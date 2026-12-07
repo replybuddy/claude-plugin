@@ -51,7 +51,7 @@ The `handoff_escalate` and `handoff_notify` sections in the snapshot's `behavior
 
 **A custom_api tool misbehaved**
 
-`ai_turn.tool_exchange` shows the call with its arguments and what came back (in `actions` it is a `tool.called` entry); `list_skills` shows the tool; reproduce with `test_custom_api_tool` and the same arguments (a real request: ask first).
+`ai_turn.tool_exchange` shows the call with its arguments and what came back (in `actions` it is a `tool.called` entry); `list_skills` shows the tool; reproduce in the sandbox with a client message that leads to the same call (a real request: ask first).
 
 **Webhooks stopped**
 

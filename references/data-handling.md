@@ -9,7 +9,7 @@ All data moves through the ReplyBuddy MCP server, and only when the AI client ca
 | AI client → `https://mcp.replybuddy.io` | OAuth sign-in, then MCP requests over HTTPS with a bearer token | Every tool call |
 | ReplyBuddy → AI client | Tool results: workspace settings, knowledge, conversations and messages, contacts (names, usernames, phone numbers and other fields your clients shared), deals, tasks | When the client reads them for your request |
 | AI client → ReplyBuddy | The changes you ask for: settings, knowledge, QA, stage settings, skills, CRM records, messages to clients, broadcasts | Write and destructive tools; clients ask before destructive ones unless you allowed them |
-| ReplyBuddy → your API | Requests from `custom_api` skills while the agent talks to clients, and one request per `test_custom_api_tool` call | Only to URLs you configured |
+| ReplyBuddy → your API | Requests from `custom_api` skills while the agent talks to clients, and one request per test the user runs in the dashboard | Only to URLs you configured |
 | ReplyBuddy → your webhook URL | Signed event POSTs, including the text of incoming client messages | Only for endpoints you created |
 | ReplyBuddy → clients' messengers | Messages and broadcasts | For `send_message`, `resend_message`, `edit_message`, `delete_message`, `schedule_broadcast`, `send_broadcast`, `resume_broadcast`, `set_comment_hidden`, the agent's own replies, and marketing rules and lead forms you create, which then message clients on their own |
 

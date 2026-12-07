@@ -11,8 +11,8 @@ Every operation has its own tool, named verb_object: `list_`, `get_`, `create_`,
 Every tool is marked as read, write or destructive:
 
 - **read** tools run without asking;
-- **write** tools only add something new (`create_*`, `connect_skill`, runs and drafts); you can allow them once or always;
-- **destructive** tools change or remove what exists, or reach people and systems outside ReplyBuddy, so the client asks before each call unless you allowed the tool. These are every update, move, toggle, assignment and archive, every delete, tools that replace a whole set (`replace_*`, `update_deal_funnel_config`, `save_all_deal_funnels`, `reset_deal_funnel_stages`, `sandbox_reset`), tools that write to clients (`send_message`, `edit_message`, broadcasts, marketing rules that answer on their own) and tools that send data to your systems (webhooks, `test_custom_api_tool`). A change you can undo is still destructive: that is how the plugin directories require it.
+- **write** tools only add something new (`create_*`, `connect_*_skill`, runs and drafts); you can allow them once or always;
+- **destructive** tools change or remove what exists, or reach people and systems outside ReplyBuddy, so the client asks before each call unless you allowed the tool. These are every update, move, toggle, assignment and archive, every delete, tools that replace a whole set (`replace_*`, `update_deal_funnel_config`, `save_all_deal_funnels`, `reset_deal_funnel_stages`, `sandbox_reset`), tools that write to clients (`send_message`, `edit_message`, broadcasts, marketing rules that answer on their own) and tools that send data to your systems (webhooks). A change you can undo is still destructive: that is how the plugin directories require it.
 
 The markers describe the tools. Whether to ask is up to your client, and you can turn the questions off.
 
