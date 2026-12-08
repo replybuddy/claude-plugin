@@ -45,6 +45,7 @@ A stage may act when a deal enters it (`automation` in the stage body; `get_deal
 - `task` — create a task (`type_id` from `task_types`, `assignee`: `deal`, `ai` or a user id from `list_members`, `due_preset` or `due_days`);
 - `reassign` — reassign the deal and/or the conversation;
 - `message` — send the client a message from `template`. This writes to a real client on every deal that enters the stage: confirm the text with the user.
+- `first_message` — the AI writes the first message to the deal's contact from a personal Telegram or MAX account, by a `brief`. A real person receives it: see the `reply-to-leads` skill for the brief, the pace and the warnings.
 
 Automation runs on every entry, whoever moved the deal: a person, `move_deal` or the AI. When the AI moves a dialog, its primary deal moves with it. Moving a deal to `lost` requires an enabled close reason of that funnel.
 
