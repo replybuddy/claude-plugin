@@ -2,7 +2,7 @@
 
 [ReplyBuddy](https://replybuddy.io) is an AI agent that answers clients in messengers (Telegram, Instagram, MAX, Avito, Zalo) and has a built-in CRM. This plugin lets you set up, test and debug that agent from Claude, and connect it to your own backend, without clicking through the dashboard.
 
-It adds the ReplyBuddy MCP server (`https://mcp.replybuddy.io/mcp`) and five skills that teach Claude how to use it well.
+It adds the ReplyBuddy MCP server (`https://mcp.replybuddy.io/mcp`) and six skills that teach Claude how to use it well.
 
 ## What you can ask
 
@@ -20,6 +20,7 @@ It adds the ReplyBuddy MCP server (`https://mcp.replybuddy.io/mcp`) and five ski
 | `setup-sales-agent` | Setting up or reworking the agent: identity, behavior, knowledge, QA answers, deal stages with their AI settings (data to collect, reminders), catalog skills |
 | `connect-backend` | Linking ReplyBuddy with your system: `custom_api` skills (the agent calls your API), signed webhooks (ReplyBuddy calls your backend), API keys (your backend calls ReplyBuddy) |
 | `configure-crm` | Deal funnels, stages and their automations, deal fields, task types |
+| `reply-to-leads` | Helping a manager write first, from a personal Telegram or MAX account, to people who left a request; pace of the accounts and warnings |
 | `test-agent` | Sandbox dialogs and saved test cases, before real clients see a change |
 | `diagnose-agent-reply` | Finding out why the agent answered, stayed silent or acted the way it did in a real dialog |
 
