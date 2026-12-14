@@ -1,8 +1,7 @@
 {
   "name": "replybuddy",
-  "displayName": "ReplyBuddy",
-  "version": "0.3.4",
-  "description": "Set up and debug a ReplyBuddy AI sales agent and its CRM from Claude: profile, knowledge, QA, deal stages with their AI settings, deal funnels, sandbox tests, and integrations with your own backend through custom API skills, signed webhooks and API keys.",
+  "version": "0.3.5",
+  "description": "Set up, test and run a ReplyBuddy AI sales agent and its CRM from Claude; on your request it can send messages to your clients, publish Threads posts, delete workspace data and change who handles a dialog.",
   "author": {
     "name": "ReplyBuddy",
     "email": "support@replybuddy.io",
@@ -11,9 +10,13 @@
   "homepage": "https://replybuddy.io",
   "repository": "https://github.com/replybuddy/claude-plugin",
   "license": "MIT",
-  "keywords": ["replybuddy", "ai-agent", "crm", "messenger", "telegram", "webhooks", "sales"],
-  "documentationUrl": "https://github.com/replybuddy/claude-plugin#readme",
-  "supportUrl": "mailto:support@replybuddy.io",
-  "privacyPolicyUrl": "https://replybuddy.io/legal/en/PrivacyPolicy.html",
-  "termsOfServiceUrl": "https://replybuddy.io/legal/en/TermsOfService.html"
+  "keywords": [
+    "replybuddy",
+    "ai-agent",
+    "crm",
+    "messenger",
+    "telegram",
+    "webhooks",
+    "sales"
+  ]
 }
