@@ -1,6 +1,6 @@
 {
   "name": "replybuddy",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "Set up, test and run a ReplyBuddy AI sales agent and its CRM from Claude; on your request it can send messages to your clients, publish Threads posts, delete workspace data and change who handles a dialog.",
   "author": {
     "name": "ReplyBuddy",

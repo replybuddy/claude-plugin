@@ -6,8 +6,8 @@ A webhook endpoint receives a signed `POST` for each event it subscribed to. A w
 
 | Type | When | `data` |
 |---|---|---|
-| `message.received` | A client sent a message (incoming only; the agent's and operators' messages do not fire it) | `conversation_id`, `message` |
-| `conversation.handoff_requested` | The AI handed a dialog to a human | `conversation_id`, `reason` |
+| `message.received` | A client sent a message (incoming only; the agent's and operators' messages do not fire it) | `conversation_id`, `conversation_url`, `message` |
+| `conversation.handoff_requested` | The AI handed a dialog to a human | `conversation_id`, `conversation_url`, `reason` |
 | `deal.created`, `deal.updated` | A deal was created or its fields changed | `deal` |
 | `deal.moved` | A deal moved to another stage | `deal`, `from_stage_id`, `moved_by` |
 | `deal.deleted` | A deal was deleted | `deal_id` |

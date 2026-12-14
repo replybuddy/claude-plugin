@@ -2,8 +2,10 @@
 
 A broadcast sends one message text, as written, to the clients an audience filter selects. Nothing is sent until `schedule_broadcast` or `send_broadcast`.
 
+A personal workspace (`kind` `personal` in `get_workspace`) has no broadcasts: every broadcast tool there fails with 403 `workspace.capability_unavailable`, because its contacts are the owner's own chats.
+
 1. `create_broadcast` makes a draft with audience filters and the message; `update_broadcast` edits it. `generate_broadcast_message` writes a text with AI: poll `get_broadcast_message_job` for it.
-2. `count_broadcast_audience` counts the clients the filter selects and `preview_broadcast_audience` shows a sample of them; neither sends anything. Dialogs of a manager's personal Telegram or MAX account (`telegram_user`, `max_user`) are never in the audience.
+2. `count_broadcast_audience` counts the clients the filter selects and `preview_broadcast_audience` shows a sample of them; neither sends anything.
 3. `schedule_broadcast` or `send_broadcast` starts it.
 
 While it runs: `list_broadcasts` shows status and schedule, `pause_broadcast` and `resume_broadcast` stop and continue sending, `cancel_broadcast` cancels it. `duplicate_broadcast` copies one into a new draft; `delete_broadcast` deletes a draft only; a broadcast in any other status cannot be deleted.
