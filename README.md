@@ -4,6 +4,20 @@
 
 It adds the ReplyBuddy MCP server (`https://mcp.replybuddy.io/mcp`) and six skills that teach Claude how to use it well.
 
+## What the server can do
+
+The ReplyBuddy MCP server does not only read. On your request Claude can use it to take actions that reach real people or cannot be undone. In plain words:
+
+- **Send messages to your clients.** Write, edit, resend and delete messages in a client dialog (`send_message`, `edit_message`, `resend_message`, `delete_message`), write first to a lead from a connected personal Telegram or MAX account (`open_contact_dialog`), and send or schedule a broadcast to many clients at once (`send_broadcast`, `schedule_broadcast`).
+- **Publish and moderate in public.** Publish a post to a connected Threads account (`publish_threads_post`), turn on rules that answer comments under your posts on their own (`create_comment_rules`, `create_ai_reply_assignments`, `toggle_ai_reply_surface`), and hide comments (`set_comment_hidden`).
+- **Delete data.** Delete contacts, conversations, messages, deals, deal funnels and stages, deal fields, tags, tasks, notes, broadcasts, skills, tests and webhook endpoints (`delete_*`), archive knowledge, QA answers, lead forms and tracking links (`archive_*`), and replace whole sets at once (`replace_*`, `save_all_deal_funnels`, `update_deal_funnel_config`, `reset_deal_funnel_stages`, `sandbox_reset`).
+- **Change access and who answers.** Hand a dialog to the AI, to the operator queue or to a specific team member (`assign_conversation_ai`, `assign_conversation_operator`, `assign_conversation_user`), switch the AI off for a dialog or a whole account (`set_conversation_reply_mode`, `set_account_manual_mode`), disconnect a connected messenger account (`disconnect_account`) and rotate a webhook signing secret (`rotate_webhook_secret`).
+- **Send data to your own systems.** Create webhooks that push dialogs and deals to a URL you give, send test and repeated deliveries to it (`create_webhook_endpoint`, `send_test_webhook`, `redeliver_webhook`), and let the agent call your API through `custom_api` skills.
+- **Writing first, with consent only.** Writing first from a personal account (`reply-to-leads` skill, `open_contact_dialog`, the stage automation `first_message`) and broadcasts are for people who contacted the business or left a request themselves and agreed to be contacted. Bought, scraped or shared lists are not allowed. Every first message tells the person how to refuse. When someone asks to stop, the agent stops its reminders and its own scheduled messages in that dialog and does not write again on its own; the manager closes the deal and leaves the contact out of later first messages and broadcasts.
+- **Payments.** The server has no tools that pay, charge or move money.
+
+Your client asks before each of these calls unless you allowed the tool (see [tools](references/tools.md#how-the-client-asks-before-acting)). The server never does any of this on its own: it acts only when Claude calls a tool for your request. If you do not want Claude to be able to do any of it, connect the read-only address `https://mcp.replybuddy.io/mcp/readonly` or choose read-only access on the consent screen.
+
 ## What you can ask
 
 - "Set up our agent for the spring course: here is the price list and the FAQ. It should collect the parent's phone number and hand over to a manager."
@@ -55,19 +69,6 @@ Install the plugin from the directory. Until it is listed there, add the connect
 **Without the plugin**
 
 Any MCP client can connect to `https://mcp.replybuddy.io/mcp` directly. For a connection that can only read, use `https://mcp.replybuddy.io/mcp/readonly`. For CI and headless agents, use an API key instead of a browser sign-in: see [references/api-keys.md](references/api-keys.md).
-
-## What the server can do
-
-The ReplyBuddy MCP server does not only read. On your request Claude can use it to take actions that reach real people or cannot be undone. In plain words:
-
-- **Send messages to your clients.** Write, edit, resend and delete messages in a client dialog (`send_message`, `edit_message`, `resend_message`, `delete_message`), write first to a lead from a connected personal Telegram or MAX account (`open_contact_dialog`), and send or schedule a broadcast to many clients at once (`send_broadcast`, `schedule_broadcast`).
-- **Publish and moderate in public.** Publish a post to a connected Threads account (`publish_threads_post`), turn on rules that answer comments under your posts on their own (`create_comment_rules`, `create_ai_reply_assignments`, `toggle_ai_reply_surface`), and hide comments (`set_comment_hidden`).
-- **Delete data.** Delete contacts, conversations, messages, deals, deal funnels and stages, deal fields, tags, tasks, notes, broadcasts, skills, tests and webhook endpoints (`delete_*`), archive knowledge, QA answers, lead forms and tracking links (`archive_*`), and replace whole sets at once (`replace_*`, `save_all_deal_funnels`, `update_deal_funnel_config`, `reset_deal_funnel_stages`, `sandbox_reset`).
-- **Change access and who answers.** Hand a dialog to the AI, to the operator queue or to a specific team member (`assign_conversation_ai`, `assign_conversation_operator`, `assign_conversation_user`), switch the AI off for a dialog or a whole account (`set_conversation_reply_mode`, `set_account_manual_mode`), disconnect a connected messenger account (`disconnect_account`) and rotate a webhook signing secret (`rotate_webhook_secret`).
-- **Send data to your own systems.** Create webhooks that push dialogs and deals to a URL you give, send test and repeated deliveries to it (`create_webhook_endpoint`, `send_test_webhook`, `redeliver_webhook`), and let the agent call your API through `custom_api` skills.
-- **Payments.** The server has no tools that pay, charge or move money.
-
-Your client asks before each of these calls unless you allowed the tool (see [tools](references/tools.md#how-the-client-asks-before-acting)). The server never does any of this on its own: it acts only when Claude calls a tool for your request. If you do not want Claude to be able to do any of it, connect the read-only address `https://mcp.replybuddy.io/mcp/readonly` or choose read-only access on the consent screen.
 
 ## How it works
 
