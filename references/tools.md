@@ -1,6 +1,6 @@
 # Tools of the ReplyBuddy MCP server
 
-Server: `https://mcp.replybuddy.io/mcp` (all tools) or `https://mcp.replybuddy.io/mcp/readonly` (read tools only). Sign-in is OAuth 2.1; the consent screen picks the workspaces and the access level (`read`, or `read` + `write`). Your MCP client shows the current tool list with descriptions and schemas.
+Server: `https://mcp.replybuddy.io/mcp` (all tools) or `https://mcp.replybuddy.io/mcp/readonly` (read tools only). Sign-in is OAuth 2.1; the consent screen picks the workspaces (all of yours, including future ones, by default) and the access level (`read`, or `read` + `write`). Your MCP client shows the current tool list with descriptions and schemas.
 
 ## One tool per operation
 
@@ -46,4 +46,4 @@ Under `/agents/{id}` the workspace of the call is used whatever id you pass.
 
 ## Connections with several workspaces
 
-A connection may cover several workspaces. It then has `list_workspaces` (id, name and your role in each), and every other tool requires `agent_id`, set to one of those ids. A call made without `agent_id` returns those workspaces in `details.workspaces` of its error. Any other id gets `auth.access_denied`. A connection with one workspace has neither `list_workspaces` nor `agent_id`.
+A connection may cover several workspaces, or all of yours (then a workspace you create or join later appears in it at once). It then has `list_workspaces` (id, name and your role in each), and every other tool requires `agent_id`, set to one of those ids. A call made without `agent_id` returns those workspaces in `details.workspaces` of its error. Any other id gets `auth.access_denied`. A connection that covers one workspace has neither `list_workspaces` nor `agent_id`; one on all your workspaces gains them when you get a second workspace.

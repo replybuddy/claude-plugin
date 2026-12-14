@@ -17,7 +17,7 @@ What ReplyBuddy returns becomes part of your conversation with the AI client and
 
 ## Access
 
-- The connection covers only the workspaces you tick on the consent screen, and acts with your role in each. The access level applies to all of them, and revoking the connection removes access to all of them. With several workspaces, the client can see data from all of them in one conversation, including client messages: tick only the ones you need.
+- By default the connection covers all your workspaces, including ones you create or are added to later; on the consent screen you can instead tick only some. It acts with your role in each. The access level applies to all of them, and revoking the connection removes access to all of them. With several workspaces, the client can see data from all of them in one conversation, including client messages: choose only the ones you need if that matters.
 - On the consent screen you grant `read`, or `read` and `write`. Connect to `https://mcp.replybuddy.io/mcp/readonly` for a connection that can never change anything.
 - Access tokens expire after 1 hour, refresh tokens after 30 days. You can disconnect the apps you connected in the dashboard (**Connections → AI assistants**).
 - No token can connect channels, manage members, create API keys or delete a workspace.

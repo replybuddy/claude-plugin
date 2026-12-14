@@ -40,12 +40,11 @@ Show the user the stage list before and after, and which deals move, before call
 
 ## 3. Automations on a stage
 
-A stage may act when a deal enters it (`automation` in the stage body; `get_deal_funnel_config` returns it with each stage). Write `automation`, not the legacy `auto_task` field, and ignore `auto_task` in responses: it is a compatibility mirror and may show other values. Example: a call task for the deal owner due tomorrow is `{"automation": {"task": {"type_id": "<task type id>", "assignee": "deal", "due_preset": "tomorrow", "title": "Call the client"}}}`.
+A stage may act when a deal enters it (`automation` in the stage body; `get_deal_funnel_config` returns it with each stage). The `automation` you send replaces the stage's whole automation: send every action the stage keeps as `get_deal_funnel_config` returned it, and change only what the user asked for. Write `automation`, not the legacy `auto_task` field, and ignore `auto_task` in responses: it is a compatibility mirror and may show other values. Example: a call task for the deal owner due tomorrow is `{"automation": {"task": {"type_id": "<task type id>", "assignee": "deal", "due_preset": "tomorrow", "title": "Call the client"}}}`.
 
 - `task` — create a task (`type_id` from `task_types`, `assignee`: `deal`, `ai` or a user id from `list_members`, `due_preset` or `due_days`);
 - `reassign` — reassign the deal and/or the conversation;
 - `message` — send the client a message from `template`. This writes to a real client on every deal that enters the stage: confirm the text with the user.
-- `first_message` — the AI writes the first message to the deal's contact from a personal Telegram or MAX account, by a `brief`. A real person receives it: see the `reply-to-leads` skill for the brief, the pace and the warnings.
 
 Automation runs on every entry, whoever moved the deal: a person, `move_deal` or the AI. When the AI moves a dialog, its primary deal moves with it. Moving a deal to `lost` requires an enabled close reason of that funnel.
 
