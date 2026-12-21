@@ -1,9 +1,10 @@
 # Analytics: clients and deals over a period
 
-Both analytics tools compare a period with another one.
+`get_user_analytics`, `get_deal_analytics` and `get_ai_analytics` compare a period with another one.
 
-- `get_user_analytics` counts new and active clients and their incoming and outgoing messages, by day, source and tag.
+- `get_user_analytics` counts new and active clients, their messages, who answered them and how fast, by day, hour, source and tag (see below).
 - `get_deal_analytics` covers deals: conversion by stage, sources, managers, loss reasons, revenue, tasks and first response.
+- `get_ai_analytics` shows how the AI agent works: how many dialogs it led without a person, handed over or called a person in, and which knowledge articles it opens (see below).
 - `get_post_insights` reads the latest Instagram posts live from Instagram: likes, comment counts and, with the insights permission, views, reach and saves (see below).
 - `get_threads_posts` and `get_threads_insights` read Threads posts and the Threads profile live from Threads; `search_threads_posts` and `get_threads_profile` read other people's public Threads posts and the replies under them (see below).
 - `get_post_analytics` compares posts by what their comments led to: comments, direct messages, deals and revenue per post (see below). It has no comparison period.
@@ -18,6 +19,30 @@ A period is local dates `from` and `to` in `timezone`: `from` is counted, `to` i
 - The comparison period is usually the same number of days just before: for the last 7 days, `compare_from` = today minus 13 days, `compare_to` = `from`; for a calendar month, the previous calendar month. Pass whole dates: while the current period still runs, the server cuts the comparison at the same elapsed time (today until 10:15 against the day a week ago until 10:15), and the cut is shown in `comparison.to_at`; say so when comparing.
 - Name a period to a person by the days counted: `range.from` through the day before `range.to`. `range.from_at` and `range.to_at` are the same bounds as UTC instants, not days to name; `comparison.to_at` is where the comparison was cut. `current` counts `range`, `previous` counts `comparison`. `timezone` in the response is the zone actually used.
 - Without `timezone` the days are counted in the workspace timezone (`timezone` in `get_deal_settings`), the same zone the dashboard's Analytics page counts in.
+
+## Who answers clients, and how fast
+
+`current.replies` and `previous.replies` of `get_user_analytics` count requests, not messages: a request is one or several client messages in a row, answered by whatever was sent next.
+
+- `answered` is `by_ai` + `by_automation` + `by_person`. Automations are comment rules, welcome messages, lead forms and other replies written in advance. The share without a person is (`by_ai` + `by_automation`) / `answered`. It says who replied, not that the client's question was solved.
+- Requests nobody has answered are not in the numbers. Many need no answer ("thank you"), so do not present them as missed clients. `inbound` counts messages and `answered` counts requests, so their difference is not the number of unanswered clients.
+- `median_seconds` is the middle time from the start of the request to the answer of the AI or a person; `median_seconds_ai` and `median_seconds_person` split it by who answered, null when there were no such answers. Automations are not in it: they answer at once and their exact time is not measured.
+- A broadcast is not an answer. The first answer decides who answered: when the AI replied and a person wrote later, the request is `by_ai`.
+- `buckets[]` holds the same split by the day the client asked (`answered_by_ai`, `answered_by_automation`, `answered_by_person`), `previous_buckets[]` the days of the comparison period.
+- `inbound_by_hour` is client messages by weekday (7 rows from Monday) and hour of `timezone` (24 numbers): it shows when clients write. One busy day can make the peak, so look at `buckets[]` before advising on a schedule.
+
+## The AI agent: calls for a person and knowledge articles
+
+`get_ai_analytics` counts dialogs, not events. `dialogs` are those where the AI replied or called a person in the period; the other numbers are parts of it, so give them as shares of `dialogs`.
+
+- `escalated`: the AI handed the dialog over and stopped answering; handoffs without a reply to the client made before 2026-12-21 are missing, so a rise against an earlier period may not be real. `notified`: it called a person and kept answering. One dialog can be in both, so do not add them.
+- `person_joined`: a person wrote after the AI's reply although the AI had not called anyone. This includes dialogs where the AI's reply failed or a stage automation assigned the person. Many of these may mean the AI misses cases it should hand over: read a few dialogs before saying so.
+- `without_person`: dialogs in none of the three: not handed over, no call, no person's message after the AI's reply. `buckets[]` gives `dialogs` and `without_person` by the day of the AI's first reply or call in the period. It counts dialogs, the share in `replies` counts requests: the AI can answer a request and still call a person in the same dialog, so the two shares differ and neither replaces the other.
+- `with_knowledge`: dialogs where the AI opened at least one article. QA pairs are not counted.
+- `articles` lists the current articles, also with `dialogs` 0, and archived ones the AI opened in the period. Later replies usually reuse an opened article; it is opened again after a settings change or in a long dialog. So compare articles by `dialogs`, not by `replies`. A dialog that opened the article before the period and continued inside it is not counted.
+- How often an article is opened shows demand, not quality. `called_person` is how many of its dialogs also had a call for a person: a high share is a reason to read those dialogs and maybe extend the article.
+- Suggest moving an article into the profile only when it is opened in most dialogs and is short (`chars`): the profile is sent with every reply. An article with `dialogs` 0 may be new (`created_at`), seasonal, or have a title and usage hint that do not tell the AI when to open it.
+- `handoffs` are the latest 20 calls with the AI's own `reason`; read them to see what the knowledge base lacks. An empty `reason` was not recorded.
 
 ## Posts: which content brings clients
 
