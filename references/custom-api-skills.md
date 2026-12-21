@@ -44,7 +44,7 @@ Responses mask secrets as `******`. On `update_custom_api_skill`, leave them as 
 
 ## Testing a tool
 
-Check a saved skill in the sandbox: `sandbox_send_message` with a client message that should make the agent call the tool, then `sandbox_list_messages`; the reply's `ai_turn` shows the call, its arguments and what your API answered. The user can also send one real request without a dialog from the skill's settings in the dashboard (Agent → Skills). A `502 skill.test_request_failed` there means your API did not answer (connection, TLS or timeout); it is not a ReplyBuddy outage. A host that does not resolve, or a private or internal address, is refused before any request goes out; the limit is 20 test requests per minute.
+Check a saved skill in the sandbox: `sandbox_send_message` with a client message that should make the agent call the tool, then `sandbox_list_messages`; the reply's `ai_turn` shows the call, its arguments and what your API answered. The user can also send one real request without a dialog from the skill's settings in the dashboard (Agent → Skills). A `424 skill.test_request_failed` there means your API did not answer (connection, TLS or timeout); it is not a ReplyBuddy outage. A host that does not resolve, or a private or internal address, is refused before any request goes out; the limit is 20 test requests per minute.
 
 Both are real requests to your API: test against a read-only endpoint or a staging backend when the call changes data.
 
