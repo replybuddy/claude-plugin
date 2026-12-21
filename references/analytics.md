@@ -26,7 +26,7 @@ A period is local dates `from` and `to` in `timezone`: `from` is counted, `to` i
 
 - `answered` is `by_ai` + `by_automation` + `by_person`. Automations are comment rules, welcome messages, lead forms and other replies written in advance. The share without a person is (`by_ai` + `by_automation`) / `answered`. It says who replied, not that the client's question was solved.
 - Requests nobody has answered are not in the numbers. Many need no answer ("thank you"), so do not present them as missed clients. `inbound` counts messages and `answered` counts requests, so their difference is not the number of unanswered clients.
-- `median_seconds` is the middle time from the start of the request to the answer; `median_seconds_ai`, `median_seconds_automation` and `median_seconds_person` split it by who answered, null when there were no such answers.
+- `median_seconds` is the middle time from the start of the request to the answer of the AI or a person; `median_seconds_ai` and `median_seconds_person` split it by who answered, null when there were no such answers. Automations are not in it: they answer at once and their exact time is not measured.
 - A broadcast is not an answer. The first answer decides who answered: when the AI replied and a person wrote later, the request is `by_ai`.
 - `buckets[]` holds the same split by the day the client asked (`answered_by_ai`, `answered_by_automation`, `answered_by_person`), `previous_buckets[]` the days of the comparison period.
 - `inbound_by_hour` is client messages by weekday (7 rows from Monday) and hour of `timezone` (24 numbers): it shows when clients write. One busy day can make the peak, so look at `buckets[]` before advising on a schedule.
