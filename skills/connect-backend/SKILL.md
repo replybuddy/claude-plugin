@@ -33,7 +33,7 @@ When the user's code is in the current project, read it first: existing routes, 
 
 ## Your backend calls ReplyBuddy (API keys)
 
-1. A key is created only by the workspace owner or an admin in the dashboard (Connections → Integrations); Claude cannot create one. Tell the user where and which scopes to choose, and that the key acts as its creator and stops working if that person leaves the workspace.
+1. A key is created only by the workspace owner or an admin in the dashboard (Connections → For developers); Claude cannot create one. Tell the user where and which scopes to choose, and that the key acts as its creator and stops working if that person leaves the workspace.
 2. Write the client code with `Authorization: Bearer <key>` against `https://mcp.replybuddy.io/api/v1`, the key read from an environment variable.
 3. Take the operations and their exact schemas from `https://mcp.replybuddy.io/openapi.json`; generate request and response types from it, not from guesses.
 4. To try a call before writing code, make the same call with the matching ReplyBuddy tool from your AI client.
