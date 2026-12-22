@@ -25,6 +25,7 @@ Resolve `assigned_user_id` with `list_members` to name the person who holds the 
 
 - conversation `status: "manual"` — an operator took the dialog; the AI is silent until `assign_conversation_ai`, or until the workspace's return to the agent (`auto_resume_enabled`, `auto_resume_after_minutes` in `get_workspace`) brings back a dialog a person took;
 - the agent judged the message as one not to answer: spam, or an off-topic message after several in a row, per the profile's `reply_policy` (`get_workspace`); the `reasoning` of the silent turn says so, and a Spam tag on the contact (`list_contact_tags`) is only a label. Each message is judged anew: after a pause of a day or more the client is evaluated afresh;
+- the conversation is marked as spam: `spam` on the conversation is not null (`by` is `ai` or a member's user id, `at` is when) and `ai_reply_blocked_by` is `spam`. While the mark stands the AI does not read the messages and nobody is notified, and the dialog is left out of `list_conversations` unless you pass `spam=true`. The AI marks only a sender nobody has answered and who has no deal. If the client is real, `set_conversation_spam` with `spam=false` returns the dialog to the queue (it changes a client's dialog: ask first);
 - conversation `dialog_reply_mode` `manual` or `copilot`, or the workspace's `dialog_reply_mode` / `auto_reply_enabled` (`get_workspace`);
 - `delivery_blocked`, `account_disabled` on the conversation, or the channel in `list_accounts` is not `active`;
 - the reply failed to send: an `out` message with `status: "failed"` (or stuck in `sending`). `resend_message` sends it again (it reaches the client: ask first);
@@ -37,6 +38,7 @@ Before handing a dialog back to the AI, glance at the snapshot's `identity` and 
 - `get_workspace_snapshot` — the configuration exactly as the runtime receives it. Look for the source of the wrong answer: identity, a behavior section, the current stage's `instruction`, a knowledge entry (`list_knowledge`), a QA pair (`list_qa`).
 - `ai_turn.actions` of type `context.loaded` say which knowledge it loaded; a missing entry means the `usage_prompt` did not match the question.
 - No source for a fact means the agent made it up: the fact belongs in knowledge or QA, and the identity should forbid guessing it.
+- Was an A/B test running at that time? `list_experiments`: while a test runs, some clients are answered by its new version, whose texts differ from the snapshot. `get_experiment` shows both versions (`baseline` and `changes`). Which version a dialog got is in `list_experiment_dialogs` (`arm`) only once the test's result is ready; before that, say that either version may have answered.
 - Was the configuration different at that time? `list_history` with `entity_type: "profile"` (or `knowledge` / `qa` with `entity_id`) shows versions with dates; compare them with the message time.
 
 **Stages and reminders**
@@ -66,6 +68,6 @@ The `handoff_escalate` and `handoff_notify` sections in the snapshot's `behavior
 ## Pitfalls
 
 - `system_prompt` in the snapshot is legacy and unused.
-- The snapshot shows the configuration now, not at the time of the dialog; use `list_history` for the past.
+- The snapshot shows the configuration now, not at the time of the dialog; use `list_history` for the past. It is also the live agent only: a dialog in a running A/B test may have been answered by the test's new version.
 - An `auth.access_denied` error on an id that looks right usually means the record does not exist in this workspace.
 - Conversations contain clients' personal data. Quote only what the diagnosis needs.
