@@ -8,7 +8,7 @@ description: Use when someone wants to see how their ReplyBuddy AI agent answers
 Three tools for three jobs:
 
 - **Sandbox**: one private dialog per workspace with the agent, using the live configuration. Nothing reaches messengers or real clients. Good for walking a scenario step by step.
-- **Test cases**: saved question + expected answer pairs. A run asks every question in a fresh context and judges the answer against the expectation. Good for regressions after every change.
+- **Test cases**: saved dialogs with a simulated client and checks of what the agent says and does. A run plays each in a fresh context and gives a verdict with a reason for every check. Good for regressions after every change.
 - **A/B tests**: some live clients get a changed version of the agent, and the test compares which version brings more of them to a chosen deal stage. Good for a change whose effect on clients nobody can know in advance.
 
 ## Sandbox dialog
@@ -26,10 +26,10 @@ In `/agents/{id}/…` paths any id works: the server uses the workspace of the c
 
 ## Test cases
 
-1. `list_agent_tests` — existing cases, their last `status` (`passed`, `failed`) and `actual_answer`.
-2. `create_agent_test` with `question` (what the client writes) and `expected_answer`. Write the expectation as criteria, not as an exact text: "Gives the price range 5.5–9.9k, offers the free diagnostic, asks for the parent's phone; does not promise a grade without conditions." Exact wording fails on every harmless rephrase.
+1. `list_agent_tests` — existing cases with their latest run (`last_run`: verdict and reason of every check).
+2. `create_agent_test` with `question` (what the client writes) and `expected_answer`. Write the expectation as criteria, not as an exact text: "Gives the price range 5.5–9.9k, offers the free diagnostic, asks for the parent's phone; does not promise a grade without conditions." Exact wording fails on every harmless rephrase. For several turns add `follow_up`; for a call to a person, a function, a stage, a tag or a task add `checks`: the `testing` guide describes them.
 3. `run_agent_tests` runs every case and returns a `job_id`. Poll `get_agent_test_job` with it every 10–20 seconds until `completed` equals `total`. To run one case: `run_agent_test`.
-4. For each `failed` case, compare `actual_answer` with `expected_answer` and say whether the agent or the expectation is wrong. Edit a case with `update_agent_test`; delete one with `delete_agent_test`.
+4. For each `failed` case, read the reasons in `last_run.results` and say whether the agent or the expectation is wrong. `last_run.status` `error` is a broken run, not a wrong answer: run it again. Edit a case with `update_agent_test`; delete one with `delete_agent_test`.
 
 ## A/B tests
 
@@ -53,6 +53,6 @@ To the user the versions are the current one and the new one. While a test runs,
 
 ## Pitfalls
 
-- Each test case is one client message with no dialog history and no deal, so the agent answers it by its profile, not by a stage; scenarios that need several turns belong in the sandbox.
+- A test case without `stage_id` has no deal, so the agent answers it by its profile, not by a stage. Its simulated client is a model: when the exact words of the second message matter, put them in quotes in `follow_up`.
 - In the sandbox, stage switches, tasks, collected data fields, tags, notes and catalog skill actions (such as booking a meeting) are simulated: `ai_turn.actions` mark them with `status: "simulated"` and no data changes. Calls of enabled `custom_api` skills are real requests to the business API.
 - A saved change has no draft mode: the sandbox and real dialogs use the same saved configuration, so it reaches real clients as soon as it is saved. Test right after saving and be ready to revert (`list_history` shows the previous versions). To try a change before any client sees it, write it as an A/B test draft and talk to it in the sandbox with `experiment_id`.
