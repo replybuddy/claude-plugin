@@ -9,7 +9,7 @@ Three tools for three jobs:
 
 - **Sandbox**: one private dialog per workspace with the agent, using the live configuration. Nothing reaches messengers or real clients. Good for walking a scenario step by step.
 - **Test cases**: saved question + expected answer pairs. A run asks every question in a fresh context and judges the answer against the expectation. Good for regressions after every change.
-- **A/B tests**: some live clients get a changed version of the agent, and the test compares which version brings more of them to a chosen deal stage. Good for a change whose effect on clients nobody can know in advance.
+- **A/B tests**: some live clients get a changed version of the agent, and the test compares which version brings more of them to a chosen deal stage, or gets more of them to respond. Good for a change whose effect on clients nobody can know in advance.
 
 ## Sandbox dialog
 
@@ -37,12 +37,12 @@ Read the `testing` guide first (`get_guide` with `section: "testing"`): it has t
 
 1. You prepare a draft and read the result. Launching, finishing and deleting a test are done only by a person in the dashboard, in the agent's «A/B tests» section. One test runs at a time; a workspace without deals has none.
 2. `list_experiments` first: if a draft or a running test exists, link it and do not make a second one unless the user means that.
-3. Agree on one change and on `goal_stage_id`, the deal stage that counts as success. `create_experiment` with `changes`: only what the new version changes (`identity`, behavior sections, `reply_model`, `reply_thinking`, `stage_instructions`, `comment_rules`). Each value replaces the current one whole, so take the agent's current text from `get_workspace`, `get_stage_catalog` or `list_comment_rules`, change the one place and keep the rest word for word.
-4. Try the new version: `sandbox_send_message` with `experiment_id` answers as the draft. Changed stage instructions and comment rule messages do not show in the sandbox.
+3. Agree on one change and on what counts as success: `goal_stage_id`, a deal stage, or `goal: "replied"` to measure engagement: the client wrote, commented or tapped a button after the agent's first reply. `create_experiment` with `changes`: only what the new version changes (`identity`, behavior sections, `reply_model`, `reply_thinking`, `stage_instructions`, `comment_rules`, `comment_replies`). `comment_replies` compares how the AI answers comments: `delay`, the pause before an answer in seconds (`min_seconds`, `max_seconds`, 0 to 300), and `later`, whether the AI may put an answer nobody waits for off for a few hours (Instagram, VK and Threads). Each value replaces the current one whole, so take the agent's current text from `get_workspace`, `get_stage_catalog` or `list_comment_rules`, change the one place and keep the rest word for word.
+4. Try the new version: `sandbox_send_message` with `experiment_id` answers as the draft. Changed stage instructions, comment rule messages and `comment_replies` do not show in the sandbox.
 5. `get_experiment_forecast` says whether the test can show anything with this many clients; if not, propose more days, an earlier stage or a bolder change. Then ask the user to launch the test in the dashboard.
 6. `get_experiment_results` is complete at `ready_at`; before that it has only the numbers of dialogs, so do not name a winner early. `verdict` is `better`, `worse` or `unclear`. To see where clients stopped, `list_experiment_dialogs` with `reached=false` for each version. Which version to keep is the person's decision when they finish the test.
 
-To the user the versions are the current one and the new one. While a test runs, an edit of a part it compares reaches the test's clients only after it is finished, so check `list_experiments` before changing identity, behavior, a stage instruction or a comment rule's message.
+To the user the versions are the current one and the new one. While a test runs, an edit of a part it compares reaches the test's clients only after it is finished, so check `list_experiments` before changing identity, behavior, a stage instruction, a comment rule's message or the AI reply settings for comments.
 
 ## After a configuration change
 
